@@ -1,5 +1,3 @@
-## TTCs
-
 TTC (Time to compromise) can be enabled with the `sim_settings` ttc_mode option.
 TTCs can be defined in the MAL language for attack steps as probability distributions.
 - TTCs for attack steps tells the difficulty to compromise a step in the mal-simulator.
