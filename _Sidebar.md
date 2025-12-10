@@ -9,6 +9,3 @@
 
 ## 3. Reference
 * [Node Properties](Node-Properties)
-
----
-* [All Pages](/_pages)
