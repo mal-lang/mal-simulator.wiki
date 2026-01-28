@@ -1,21 +1,111 @@
 Attacker and defender agents are important for running simulations in the MAL Simulator.
 
 ## Attacker settings
-type: "attacker"
-entry_points: set of step names
-goals: optional set of target steps
-policy: name of agent class
-config: passed to agent constructor
-actionable_steps: NodePropertyRule
-rewards: NodePropertyRule
+```
+class AttackerSettings(AgentRuntimeMixin):
+    """Settings for an attacker in a scenario."""
+    name: str
+    entry_points: set[str] | set[AttackGraphNode]
+    goals: set[str] | set[AttackGraphNode] = field(default_factory=set)
+    policy: Optional[type] = None
+    actionable_steps: Optional[NodePropertyRule] = None
+    rewards: Optional[NodePropertyRule] = None
+    ttc_overrides: Optional[NodePropertyRule] = None
+    config: dict[str, Any] = field(default_factory=dict)
+    type: AgentType = AgentType.ATTACKER
+```
+
+Attacker Settings are what is used to register an attacker in the simulator.
+The attacker needs a name and entry points.
+
+### Entry points
+
+Tells the simulator where the attacker agent 'starts off'
+
+### Goals
+
+Tells the simulator that the agent is terminated once it has compromised the nodes in `goals`.
+
+### Policy
+
+Tells the `run_simulation` function which policy (policies can be found in `malsim.policies`) should be used for the agent (optional) when running the simulation loop.
+
+### actionable_steps
+
+Tells the simulator which steps can be added to the attacker action surface (optional - all steps are actionable if no actionability is set)
+
+### rewards
+
+Tells the simulator what reward the agent gets for compromising a step.
+
+### ttc_overrides
+
+Overrides TTC distributions from the language for specific steps for this agent.
+
+### config
+
+The config object is given to 'get_next_action' when running the agents policy class.
+
+### type
+
+Always AgentType.ATTACKER
 
 ## Defender settings
 
-type: "defender"
-policy
-config
-rewards
-observable_steps
-actionable_steps
-false_positive_rates
-false_negative_rates
+class DefenderSettings(AgentRuntimeMixin):
+    """Settings for a defender in a scenario."""
+
+    name: str
+    policy: Optional[type] = None
+    observable_steps: Optional[NodePropertyRule] = None
+    actionable_steps: Optional[NodePropertyRule] = None
+    rewards: Optional[NodePropertyRule] = None
+    false_positive_rates: Optional[NodePropertyRule] = None
+    false_negative_rates: Optional[NodePropertyRule] = None
+    config: dict[str, Any] = field(default_factory=dict)
+    type: AgentType = AgentType.DEFENDER
+
+
+Defender settings are used to register a defender agent in the simulator.
+
+### Name
+
+Unique identifier for the defender agent within the scenario.
+
+### Policy
+
+Specifies which policy class is used by run_simulation to control the defender’s behavior. Policies for defenders are found in `malsim.policies`.
+
+### Observable steps
+
+Defines which attack graph steps the defender can observe. This controls the defender’s visibility into attacker activity.
+
+If not set, the defender is assumed to observe all relevant steps. When set, only steps matching this rule produce signals available to the defender’s policy.
+
+This directly limits the defender’s situational awareness.
+
+### Actionable steps
+
+Defines which steps the defender is allowed to act upon. These corresponds to defense steps.
+
+If not set, all defender-capable steps are considered actionable. When set, the defender’s action surface is restricted to matching steps only.
+
+### Rewards
+
+Specifies the reward structure for the defender. Rewards for defenders are used as penalties.
+
+### False positive rates
+
+Defines the probability that the defender incorrectly believes a step has been attacked or compromised when it has not.
+
+### False negative rates
+
+Defines the probability that the defender fails to observe a real attacker action on a step that is otherwise observable.
+
+### Config
+
+Arbitrary configuration dictionary passed to the defender policy’s get_next_action method during simulation. Used for policy-specific parameters, internal thresholds, or model settings.
+
+### Type
+
+Always set to AgentType.DEFENDER.
