@@ -32,7 +32,8 @@ Tells the `run_simulation` function which policy (policies can be found in `mals
 
 ### actionable_steps
 
-Tells the simulator which steps can be added to the attacker action surface (optional - all steps are actionable if no actionability is set)
+Tells the simulator which steps can be added to the attacker action surface (optional - all steps are actionable if no actionability is set).
+This feature is not commonly used for attackers, but more useful for defenders.
 
 ### rewards
 
