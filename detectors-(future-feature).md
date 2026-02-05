@@ -1,7 +1,6 @@
 # Detectors explanation
 
-Detectors are a way to define triggers in MAL-language attack steps which are meant to generate logs when the attack steps are compromised.
-A detector has a name and a context and optionally a type and a true positive rate. The context defines which assets the generated log should contain.
+Detectors are a way to define log triggers in MAL-language attack steps which are meant to generate logs when the attack steps are compromised. A detector is part of an attack step and can have a name, a context, a type and a true positive rate. The context defines which assets the generated log should contain.
 
 Example:
 An attack step Computer:exploit has a detector called 'logExploit'. It has a context which is (Computer computer, User user)
