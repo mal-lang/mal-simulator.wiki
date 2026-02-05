@@ -12,7 +12,7 @@ An **action** is an attack step that an agent can actively choose to perform dur
 In MAL syntax, actions are typically defined with:
 
 ```
-| action attemptSomething
+| action doSomething
 ```
 
 Characteristics:
