@@ -14,7 +14,7 @@ Me, Mathias and Nikolaos have decided to refer to attack steps in the context in
 
 mal-tree-sitter grammar: https://github.com/mal-lang/tree-sitter-mal/blob/7972ecf9fe1f8e61a88a2b82f72abb577d75f587/grammar.js#L120
 
-The syntax for detectors is to write `! <detector_name>? <detector_context> <detector_type>? <detector_tpr>?`
+The syntax for detectors is to write `! <detector_name>? <detector_context> <detector_type>? <detector_tpr>?` in a language just after an attack step has been defined.
 
 - `detector_name` is the optional name given to the detector and will be part of the generated log message.
 - `detector_context` contains a list of comma separated asset types + identifiers which will be part of the generated log message.
