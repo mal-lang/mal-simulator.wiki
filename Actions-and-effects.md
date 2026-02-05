@@ -19,11 +19,6 @@ Characteristics:
 
 - Actions appear on the **attack surface**
 - Agents can **select** them as part of their decision process
-- They are subject to:
-  - Traversability rules  
-  - Viability rules  
-  - Actionability rules  
-  - TTC logic (if enabled)
 
 In the example language:
 
