@@ -7,3 +7,4 @@
 ## [Agent Settings](Agent-Settings)
 ## [TTCs](TTCs)
 ## [Rewards](Rewards)
+## [Actions & Effects](Actions and Effects)
