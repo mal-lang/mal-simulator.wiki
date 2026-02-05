@@ -132,34 +132,10 @@ This means:
 
 ---
 
-## Mental Model
-
-Think of MAL steps as two layers:
-
-### Decision Layer (Actions)
-What the attacker *chooses* to do.
-
-### Consequence Layer (Effects)
-What *automatically happens* in the system once something succeeds.
-
-The simulator always executes:
-
-```
-Action success
-    → Apply all cascading effects
-        → Update system state
-            → Recompute attack surface
-```
-
-Effects are therefore **state propagation mechanics**, not attacker behavior.
-
----
-
 ## Summary
 
 - **Actions** are attacker-controlled steps.
 - **Effects** are automatic consequences of successful steps.
 - Effects never appear in the attack surface.
 - Effects can chain recursively.
-- Normal edges (`causal_mode = None`) are just prerequisites, not automatic triggers.
 - Entry points trigger their full effect chains at simulation start (if enabled).
