@@ -99,86 +99,11 @@ They are purely **state transitions caused by prior success**.
 
 ---
 
-## Attack Surface vs Effects
-
-`get_attack_surface()` explicitly excludes effect nodes:
-
-```python
-if child.causal_mode == 'effect':
-    continue
-```
-
-This ensures:
-
-| Step Type | Selectable by Agent | Appears in Attack Surface | Needs TTC | Auto-triggered |
-|----------|---------------------|----------------------------|-----------|----------------|
-| Action   | Yes                 | Yes                        | Yes       | No             |
-| Effect   | No                  | No                         | No        | Yes            |
-
-This is why tests show:
-
-**Selected actions**
-```
-Net1:attemptScan
-ComputerA:attemptConnect
-...
-```
-
-**But recordings show**
-```
-Net1:attemptScan → Net1:scan
-ComputerA:attemptConnect → ComputerA:connect
-```
-
----
-
-## Chains of Effects
-
-Effects can trigger other effects:
-
-```
-& effect A -> B
-& effect B -> C
-```
-
-If A triggers, the simulator performs:
-
-```
-A → B → C
-```
-
-Traversal stops when:
-- A node was already performed, or
-- A node is not traversable under current state
-
----
 
 ## What if `causal_mode = None`?
 
-If a node’s edge has `causal_mode = None` (the default for normal step-to-step relations):
+If a node’s edge has `causal_mode = None` (the default for normal step-to-step relations) it will be treated as an action. This is backwards compatible with all previous MAL languages that didn't specify either action nor effect.
 
-- It is treated as a **regular attack dependency**
-- It behaves like a **normal prerequisite edge**
-- It does **not** cause automatic execution
-
-Meaning:
-
-| Edge Type              | Behavior |
-|------------------------|----------|
-| `causal_mode = effect` | Child auto-executes when parent succeeds |
-| `causal_mode = None`   | Child becomes available for future selection |
-
-So a normal edge:
-
-```
-attemptConnect -> attemptAccess
-```
-
-means:
-- `attemptAccess` becomes **reachable**
-- But must still be **chosen** and **succeed** as its own action
-
----
 
 ## Do Entry Points Trigger Effects?
 
