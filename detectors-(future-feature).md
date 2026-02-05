@@ -17,11 +17,11 @@ mal-tree-sitter grammar: https://github.com/mal-lang/tree-sitter-mal/blob/7972ec
 
 The syntax for detectors is to write `! <detector_name>? <detector_context> <detector_type>? <detector_ttc>?`
 
-`detector_name` is the optional name given to the detector and will be part of the generated log message.
-`detector_context` contains a list of comma separated asset types + identifiers which will be part of the generated log message.
+- `detector_name` is the optional name given to the detector and will be part of the generated log message.
+- `detector_context` contains a list of comma separated asset types + identifiers which will be part of the generated log message.
                    (note: will change in a future update to use attack step types instead as mentioned in the previous paragraph)
-`detector_type` optional type, e.g. 'log' or 'alert' (up to the user)
-`detector_ttc` optionally contains a distribution for true positive rate (not used in current implementation)
+- `detector_type` optional type, e.g. 'log' or 'alert' (up to the user)
+- `detector_ttc` optionally contains a distribution for true positive rate (not used in current implementation)
 
 # Detectors parsing
 
