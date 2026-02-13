@@ -28,7 +28,7 @@ Tells the simulator that the agent is terminated once it has compromised the nod
 
 ### Policy
 
-Tells the `run_simulation` function which policy (policies can be found in `[malsim.policies](https://github.com/mal-lang/mal-simulator/tree/main/malsim/policies)`) should be used for the agent (optional) when running the simulation loop.
+Tells the `run_simulation` function which policy (policies can be found in [malsim.policies](https://github.com/mal-lang/mal-simulator/tree/main/malsim/policies)) should be used for the agent (optional) when running the simulation loop.
 
 
 
