@@ -1,6 +1,6 @@
 # Overview
 
-The MAL Simulator is a tool designed for running simulations on systems modeled in the Modeling Attack Language (MAL).
+The MAL Simulator is a tool designed for running simulations on systems modeled in the Meta Attack Language (MAL).
 
 ## Installation
 
