@@ -3,12 +3,8 @@
 Detectors are a way to define log triggers in MAL-language attack steps which are meant to generate logs when the attack steps are compromised. A detector is part of an attack step and can have a name, a context, a type and a true positive rate. The context defines which assets the generated log should contain.
 
 Example:
-An attack step Computer:exploit has a detector called 'logExploit'. It has a context which is (Computer computer, User user)
-so the log message generated from the detector should contain the name of the detector and the context (on which computer and with which user the exploit was performed).
-
-! Note:
-Me, Mathias and Nikolaos have decided to refer to attack steps in the context instead of assets. So instead of writing `(Computer computer, User user)` we would specify the exact attack step in the context: `(Computer:connect computer, User:authenticate user)`. This has not been implemented yet in the mal-toolbox, so the current context implementation uses assets.
-
+An attack step Computer:exploit has a detector called 'logExploit'. It has a context which is (userOnComputer.authenticate user)
+so the log message generated from the detector should contain the name of the detector and the context (an authenticated user connected to the exploited computer through fieldname 'userOnComputer')
 
 # Detectors syntax
 
@@ -17,8 +13,7 @@ mal-tree-sitter grammar: https://github.com/mal-lang/tree-sitter-mal/blob/7972ec
 The syntax for detectors is to write `! <detector_name>? <detector_context> <detector_type>? <detector_tpr>?` in a language just after an attack step has been defined.
 
 - `detector_name` is the optional name given to the detector and will be part of the generated log message.
-- `detector_context` contains a list of comma separated asset types + identifiers which will be part of the generated log message.
-                   (note: will change in a future update to use attack step types instead as mentioned in the previous paragraph)
+- `detector_context` contains a list of comma separated fieldnames + identifiers which will be part of the generated log message.
 - `detector_type` optional type, e.g. 'log' or 'alert' (up to the user)
 - `detector_tpr` optionally contains a distribution for true positive rate (not used in current implementation)
 
