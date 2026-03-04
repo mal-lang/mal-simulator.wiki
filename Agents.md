@@ -2,17 +2,17 @@ Attacker and defender agents perform actions in the MAL Simulator.
 
 ## Registering agents
 
-### Through scenario file
+### In Scenario file
 
-Agent settings can be defined in a [Scenario file](https://github.com/mal-lang/mal-simulator/wiki/Scenarios).
+Agent settings can be defined in a [Scenario file](https://github.com/mal-lang/mal-simulator/wiki/Scenarios). This will automatically register the agents in the simulator when initializing a MalSimulator with `MalSimulator.from_scenario(...)` or through the cli `malsim`.
 
-### Through MalSimulator initialization
+### In MalSimulator initialization
 
 When initializing a MalSimulator object, agent settings can be given as an argument.
 
-### Through simulator method
+### With MalSimulator methods
 
-After the simulator is initialized, it is possible to register agents one by one.
+After the simulator is initialized, it is possible to register agents one by one using `MalSimulator.register_defender` or `MalSimulator.register_attacker`.
 
 ## Attacker settings
 ```
