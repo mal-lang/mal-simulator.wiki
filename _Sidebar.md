@@ -4,7 +4,7 @@
 ## [Scenarios](Scenarios)
 ## [Running the Simulator](Running-the-Simulator)
 ## [Node Properties](Node-Properties)
-## [Agents](Agent-Settings)
+## [Agents](Agents)
 ## [TTCs](TTCs)
 ## [Rewards](Rewards)
 ## [Actions & Effects](Actions-and-Effects)
