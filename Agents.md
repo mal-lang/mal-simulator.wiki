@@ -4,7 +4,7 @@ Attacker and defender agents perform actions in the MAL Simulator.
 
 ### Through scenario file
 
-Agent settings can be defined in a scenario file.
+Agent settings can be defined in a [Scenario file](https://github.com/mal-lang/mal-simulator/wiki/Scenarios).
 
 ### Through MalSimulator initialization
 
