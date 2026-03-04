@@ -26,7 +26,13 @@ When initializing a MalSimulator object, agent settings can be given as an argum
 
 ### With MalSimulator methods
 
-After the simulator is initialized, it is possible to register agents one by one using `MalSimulator.register_defender` or `MalSimulator.register_attacker`.
+After the simulator is initialized, it is possible to register agents one by one using `MalSimulator.register_defender` or `MalSimulator.register_attacker`:
+
+```python
+    sim = MalSimulator(attack_graph)
+    sim.register_attacker(attacker_name, entry_points)
+    sim.register_defender(defender_name)
+```
 
 ## Attacker settings
 ```
