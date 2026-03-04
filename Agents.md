@@ -34,6 +34,8 @@ After the simulator is initialized, it is possible to register agents one by one
     sim.register_defender(defender_name)
 ```
 
+For registering custom agent settings, use `MalSimulator.register_attacker_settings` and `MalSimulator.register_defender_settings`.
+
 ## Attacker settings
 ```
 class AttackerSettings(AgentRuntimeMixin):
