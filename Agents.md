@@ -126,3 +126,9 @@ Arbitrary configuration dictionary passed to the defender policy’s get_next_ac
 ### Type
 
 Always set to AgentType.DEFENDER.
+
+## Agent States
+
+The latest state of each agent is stored in MalSimulator.agent_states.
+
+The resulting agent states are returned from MalSimulator.step().
