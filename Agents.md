@@ -8,7 +8,21 @@ Agent settings can be defined in a [Scenario file](https://github.com/mal-lang/m
 
 ### In MalSimulator initialization
 
-When initializing a MalSimulator object, agent settings can be given as an argument.
+When initializing a MalSimulator object, agent settings can be given as an argument:
+
+```python
+    from malsim.config.agent_settings import AttackerSettings, DefenderSettings
+    from malsim.policies.random_agent import RandomAgent
+
+    agent_settings: AgentSettings = {
+        'Attacker1': AttackerSettings(
+            name='Attacker1', entry_points=entry_points, goals=goals, policy=RandomAgent
+        ),
+        'Defender1': DefenderSettings(name='Defender1', policy=RandomAgent),
+    }
+    attack_graph = AttackGraph(corelang_lang_graph, model)
+    sim = MalSimulator(attack_graph, agent_settings=agent_settings)
+```
 
 ### With MalSimulator methods
 
