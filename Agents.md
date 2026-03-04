@@ -1,4 +1,18 @@
-Attacker and defender agents are important for running simulations in the MAL Simulator.
+Attacker and defender agents perform actions in the MAL Simulator.
+
+## Registering agents
+
+### Through scenario file
+
+Agent settings can be defined in a scenario file.
+
+### Through MalSimulator initialization
+
+When initializing a MalSimulator object, agent settings can be given as an argument.
+
+### Through simulator method
+
+After the simulator is initialized, it is possible to register agents one by one.
 
 ## Attacker settings
 ```
