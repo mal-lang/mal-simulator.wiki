@@ -19,7 +19,7 @@ Attack steps:
 - Viability on defense steps represents whether they are enabled or not and is used to propagate viability to their child attack steps.
   - A disabled `defense` step is viable (which means it is not making any of its children unviable)
   - An enabled `defense` step is unviable (which means it makes its AND-children unviable)
-  - A `defense` step can be pre-enabled based on its TTC (optional with setting `run_defense_step_bernoullis`)
+  - A `defense` step can be pre-enabled based on its state distribution (optional with setting `run_defense_step_bernoullis`)
 
 - Viability on `exist`/`notExist` steps is also used to propagate viability to its children.
   - if an `exist` step has any of its requirements met it is viable. It will be unviable if
