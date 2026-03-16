@@ -2,6 +2,8 @@
 
 This page describes how **actions** and **effects** work in MAL and how they influence simulation behavior.
 
+In order to better support how attackers _actually behave_ MAL has been extended with supporting typing attack steps in **actions** and **effects**.  
+
 ---
 
 ## Core Concepts
