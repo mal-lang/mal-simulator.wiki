@@ -1,6 +1,6 @@
 ## Node properties in the MAL Simulator
 
-To implement the MAL logic, a few additional properties have been added to nodes in the MAL simulator.
+In order to use the MAL logic for attack simulations, a few additional "help" properties have been added to the attack graph nodes not defined in the MAL formalism per se.
 
 ### Viability
 
