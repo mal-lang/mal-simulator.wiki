@@ -205,21 +205,21 @@ This section offers a brief description of the purpose of each of the policies. 
 
 The policies in this section can be used with any type of agent
 
-* RandomAgent: An agent that selects random actions.
-* PassiveAgent: A passive agent that always choose to do nothing.
-* KeyboardAgent: An agent that makes decisions by asking user for keyboard input.
+* **RandomAgent**: An agent that selects random actions.
+* **PassiveAgent**: A passive agent that always choose to do nothing.
+* **KeyboardAgent**: An agent that makes decisions by asking user for keyboard input.
 
 ### Attacker Policies
 
 The policies in this section can only be used with attacking agents.
 
-* TTCSoftMinAttacker: An agent that prioritize low TTC (Time To Compromise) attack steps when running as an attacker.
-* BreadthFirstAttacker: This agent performs a horizontal exploration, targeting all nodes at the current depth before moving deeper. It operates like a queue (FIFO - First In, First Out), ensuring that the oldest discovered vulnerabilities are prioritized over newly found ones.
-* DepthFirstAttacker: This agent pursues a vertical strategy, diving as deep as possible into a single attack path before backtracking. It functions like a stack (LIFO - Last In, First Out), which forces the agent to immediately process the most recently discovered nodes.
+* **TTCSoftMinAttacker**: An agent that prioritize low TTC (Time To Compromise) attack steps when running as an attacker.
+* **BreadthFirstAttacker**: This agent performs a horizontal exploration, targeting all nodes at the current depth before moving deeper. It operates like a queue (FIFO - First In, First Out), ensuring that the oldest discovered vulnerabilities are prioritized over newly found ones.
+* **DepthFirstAttacker**: This agent pursues a vertical strategy, diving as deep as possible into a single attack path before backtracking. It functions like a stack (LIFO - Last In, First Out), which forces the agent to immediately process the most recently discovered nodes.
 
 ### Defender Policies
 
 The policies in this section can only be used with defending agents.
 
-* DefendCompromisedDefender: A reactive defender that prioritizes cost-efficiency. It enables the cheapest available defense nodes that are directly connected to assets already compromised by the attacker, aiming to mitigate existing breaches.
-* DefendFutureCompromisedDefender: A proactive defender that anticipates the attacker's next move. It selects the cheapest defense for assets that are currently safe but are at immediate risk because one of their prerequisite "parent" nodes has already been compromised.
+* **DefendCompromisedDefender**: A reactive defender that prioritizes cost-efficiency. It enables the cheapest available defense nodes that are directly connected to assets already compromised by the attacker, aiming to mitigate existing breaches.
+* **DefendFutureCompromisedDefender**: A proactive defender that anticipates the attacker's next move. It selects the cheapest defense for assets that are currently safe but are at immediate risk because one of their prerequisite "parent" nodes has already been compromised.
