@@ -64,33 +64,34 @@ Tells the simulator that the agent is terminated once it has compromised the nod
 
 ### Policy
 
-Tells the `run_simulation` function which policy (policies can be found in [malsim.policies](https://github.com/mal-lang/mal-simulator/tree/main/malsim/policies)) should be used for the agent (optional) when running the simulation loop.
+Tells the `run_simulation` function which policy (see [Agents Policies](https://github.com/mal-lang/mal-simulator/wiki/Agents/_edit#agent-policies)) should be used for the attacking agent (optional) when running the simulation loop.
 
 
 
-### actionable_steps
+### Actionable Steps
 
 Tells the simulator which steps can be added to the attacker action surface (optional - all steps are actionable if no actionability is set).
 This feature is not commonly used for attackers, but more useful for defenders.
 
-### rewards
+### Rewards
 
 Tells the simulator what reward the agent gets for compromising a step.
 
-### ttc_overrides
+### TTC Overrides
 
 Overrides TTC distributions from the language for specific steps for this agent.
 
-### config
+### Config
 
 The config object is given to 'get_next_action' when running the agents policy class.
 
-### type
+### Type
 
 Always AgentType.ATTACKER
 
 ## Defender settings
 
+```
 class DefenderSettings(AgentRuntimeMixin):
     """Settings for a defender in a scenario."""
 
@@ -103,7 +104,7 @@ class DefenderSettings(AgentRuntimeMixin):
     false_negative_rates: Optional[NodePropertyRule] = None
     config: dict[str, Any] = field(default_factory=dict)
     type: AgentType = AgentType.DEFENDER
-
+```
 
 Defender settings are used to register a defender agent in the simulator.
 
@@ -195,3 +196,30 @@ class MalSimDefenderState(MalSimAgentState):
 ```
 
 The latest agent states are returned from `MalSimulator.step(...)` and stored in MalSimulator.agent_states for later access. 
+
+## Agent Policies
+
+This section offers a brief description of the purpose of each of the policies. All the policies can be found in [malsim.policies](https://github.com/mal-lang/mal-simulator/tree/main/malsim/policies)
+
+### Common Policies
+
+The policies in this section can be used with any type of agent
+
+* RandomAgent: An agent that selects random actions.
+* PassiveAgent: A passive agent that always choose to do nothing.
+* KeyboardAgent: An agent that makes decisions by asking user for keyboard input.
+
+### Attacker Policies
+
+The policies in this section can only be used with attacking agents.
+
+* TTCSoftMinAttacker: An agent that prioritize low TTC (Time To Compromise) attack steps when running as an attacker.
+* BreadthFirstAttacker: This agent performs a horizontal exploration, targeting all nodes at the current depth before moving deeper. It operates like a queue (FIFO - First In, First Out), ensuring that the oldest discovered vulnerabilities are prioritized over newly found ones.
+* DepthFirstAttacker: This agent pursues a vertical strategy, diving as deep as possible into a single attack path before backtracking. It functions like a stack (LIFO - Last In, First Out), which forces the agent to immediately process the most recently discovered nodes.
+
+### Defender Policies
+
+The policies in this section can only be used with defending agents.
+
+* DefendCompromisedDefender: A reactive defender that prioritizes cost-efficiency. It enables the cheapest available defense nodes that are directly connected to assets already compromised by the attacker, aiming to mitigate existing breaches.
+* DefendFutureCompromisedDefender: A proactive defender that anticipates the attacker's next move. It selects the cheapest defense for assets that are currently safe but are at immediate risk because one of their prerequisite "parent" nodes has already been compromised.
