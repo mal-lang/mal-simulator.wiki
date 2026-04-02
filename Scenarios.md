@@ -30,16 +30,13 @@ Allowed fields:
 
 ```python
 class Scenario:
+
     def __init__(
         self,
         lang_file: str,
         model: Model | dict[str, Any] | str,
-        agent_settings: dict[str, AttackerSettings | DefenderSettings],
-        rewards: Optional[dict[str, Any]] = None,
-        false_positive_rates: Optional[dict[str, Any]] = None,
-        false_negative_rates: Optional[dict[str, Any]] = None,
-        observable_steps: Optional[dict[str, Any]] = None,
-        actionable_steps: Optional[dict[str, Any]] = None,
+        agents: Iterable[AttackerSettings[str] | DefenderSettings],
+        sim_settings: MalSimulatorSettings | None = BASE_SETTINGS,
     ):
         ...
 ```
