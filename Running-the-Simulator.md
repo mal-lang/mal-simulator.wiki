@@ -134,4 +134,4 @@ When you run simulations in the simulator, set `send_to_api=True` in the Malsimu
 
 This will show the model and the performed actions in the web GUI at http://localhost:8888.
 
-You might find step-by-step instructions about how to run the MALSIM GUI tool in this [Tutorial](https://github.com/mal-lang/mal-tutorials/blob/main/tutorials/tutorial4/malsim-gui-tutorial.md). Also, you will find a more detailed and technical information about the tool in the [MALSIM GUI repository](https://github.com/mal-lang/malsim-gui)
+You might find step-by-step instructions about how to run the MALSIM GUI tool in this [Tutorial](https://github.com/mal-lang/mal-tutorials/blob/main/tutorials/tutorial4/malsim-gui-tutorial.md). In addition, you will find more detailed and technical information about the tool in the [MALSIM GUI repository](https://github.com/mal-lang/malsim-gui)
