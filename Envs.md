@@ -1,10 +1,10 @@
-# ENVS (TO‐DO)
+## ENVS (TO‐DO)
 
 **Warning!** The current page is under construction. The displayed information might not be up-to-date.
 
 In the MAL Ecosystem you have the possibility to use **Envs** or Environments, which can be described as wrappers too, in order to generate observations. These observations can be used in 'Machine Learning'-related tasks.
 
-## Graphical Gym Interface
+## Graphical Interface
 
 The Graphical Gym Interface provides a graph-structured observation and action space for the MAL simulator, designed for use with graph neural networks and other graph-based reinforcement learning algorithms.
 
