@@ -24,7 +24,7 @@ This will create an attack graph using the configuration in the scenarios file, 
 
 ## Running the simulator without the CLI
 
-To run a more customized simulator or use wrappers/gym envs, you must write your own simulation loop.
+To run a more customized simulator you must write your own simulation loop. To use wrappers/gym envs, visit the [Envs page](https://github.com/mal-lang/mal-simulator/wiki/Envs)
 
 To initialize the MalSimulator you either need a scenario file or an attack graph loaded through some other means.
 
