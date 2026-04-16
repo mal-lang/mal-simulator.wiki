@@ -101,9 +101,42 @@ Instead of copy pasting an entire scenario file it is possible to extend the sce
 specific values. Use the `extends` key pointing to another scenario. All keys present in the extending
 scenario will override the settings in the original (extended) scenario when you load the extending scenario.
 
-### Loading a scenario from a python script
+## Creation of Scenarios
 
-#### Load attack graph and config
+### Programmatic creation
+
+In the following snippet shows how to create an Scenario object programmatically. In this example, required to create a Scenario object are used. These are the __attack graph__ and the __agent settings__. To learn how to create these 2 objects, plese visit this [Tutorial](https://github.com/mal-lang/mal-tutorials/blob/main/tutorials/tutorial1/language-model-tutorial.md).
+
+```python
+from malsim import MalSimulator, Scenario
+
+# 1. Create the Scenario object
+# We only pass the mandatory components.
+scenario = Scenario(
+    attack_graph=attack_graph,
+    agent_settings=agent_settings_list
+)
+
+# 2. Initialize the simulator from the scenario
+simulator = MalSimulator.from_scenario(scenario)
+```
+
+### Creation via Graphic User Interface (GUI)
+
+There is a second way to create an scenario: The mal-GUI tool allows you to laod a **malLang** or MAL Language and create a **model** graphically. The combination of these two elements will lead to the creation of a scenario. The following picture shows an example of a model created in this way:
+
+<img width="830" height="480" alt="image-2" src="https://github.com/user-attachments/assets/568ba11f-4935-40b9-a694-f1ac5053b421" />
+
+Once your scenario is finished, the tools allows you to export it and save as a file, as shown in the next picture:
+
+<img width="830" height="480" alt="image" src="https://github.com/user-attachments/assets/7a732aeb-24b0-40cd-8dd5-04daf8d04811" />
+
+
+You might find more information about this tool in [Repository](https://github.com/mal-lang/mal-gui). Also, to learn how to use the tool in detail, visit this [Tutorial](https://github.com/mal-lang/mal-tutorials/blob/main/tutorials/tutorial3/mal-gui-tutorial.md).
+
+## Basic usage of Scenarios
+
+### Loading Scenario
 
 If you just want to load a scenario from a file, use `malsim.scenario.Scenario`.
 
@@ -113,7 +146,7 @@ from malsim import Scenario
 scenario = Scenario.load_from_file("scenario.yml")
 ```
 
-#### Load simulator and config
+### Creation of a Simulator from a scenario file
 
 If you want to create a simulator from a scenario, use `MalSimulator.from_scenario`.
 
@@ -123,8 +156,8 @@ from malsim import Scenario, MalSimulator
 scenario = Scenario.load_from_file("scenario.yml")
 mal_simulator = MalSimulator.from_scenario(scenario)
 ```
-The returned MalSimulator contains the attackgraph created from the scenario, as well as registered agents.
-At this point, the simulator and the scenario agents can be used for running a simulation
+The returned MalSimulator contains the attackgraph created from the scenario, as well as registered agents or agent settings.
+At this point, the simulator can be used for running a simulation.
 
 (use or refer to function `malsim.mal_simulator.run_simulation` to create your own simulation loop).
 `run_simulation` will return the paths each agent took during the simulation.
