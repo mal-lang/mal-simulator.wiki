@@ -5,8 +5,9 @@ In order to use the MAL logic for attack simulations, a few additional "help" pr
 ### Blocked
 
 An attack step node can be blocked by a defense if the defense is enabled and has the attack step node as a child.
-An OR node will only be blocked if all its parent nodes are blocking.
-An AND node will be blocked if any of its parent nodes are blocking.
+
+- An OR node will only be blocked if all its parent nodes are blocking.
+- An AND node will be blocked if any of its parent nodes are blocking.
 
 ### Necessity
 
