@@ -14,14 +14,14 @@ When initializing a MalSimulator object, agent settings can be given as an argum
     from malsim.config.agent_settings import AttackerSettings, DefenderSettings
     from malsim.policies.random_agent import RandomAgent
 
-    agent_settings: AgentSettings = {
-        'Attacker1': AttackerSettings(
+    agent_settings = (
+        AttackerSettings(
             name='Attacker1', entry_points=entry_points, goals=goals, policy=RandomAgent
         ),
-        'Defender1': DefenderSettings(name='Defender1', policy=RandomAgent),
-    }
+        DefenderSettings(name='Defender1', policy=RandomAgent),
+    )
     attack_graph = AttackGraph(corelang_lang_graph, model)
-    sim = MalSimulator(attack_graph, agent_settings=agent_settings)
+    sim = MalSimulator(attack_graph, agents=agent_settings)
 ```
 
 ### With MalSimulator methods
