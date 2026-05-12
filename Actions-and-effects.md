@@ -11,7 +11,7 @@ In order to better support how attackers _actually behave_ MAL has been extended
 ### Action
 An **action** is an attack step that an agent can actively choose to perform during the simulation.
 
-In MAL syntax, actions are typically defined with:
+In [MAL syntax]https://github.com/mal-lang/mal-specification/wiki/MAL-Code-Examples#actions--effects-keyword-actioneffect), actions are typically defined with:
 
 ```
 | action doSomething
