@@ -71,7 +71,7 @@ Overrides TTC distributions from the language for specific steps for this agent.
 
 ### Config
 
-The config object is given to 'get_next_action' when running the agents policy class.
+Arbitrary configuration dictionary passed to the defender policy’s get_next_action method during simulation. Used for policy-specific parameters, internal thresholds, or model settings.
 
 ### Type
 
