@@ -140,7 +140,7 @@ Always set to AgentType.DEFENDER.
 
 ## Agent States
 
-AgentStates (MalSimAttackerState / MalSimDefenderState) are used to store agents current state.
+AgentStates (MalSimAttackerState / MalSimDefenderState) are used to store agents current state in the simulator and will be returned every step by the MalSimulator.
 
 ### MalSimAttackerState (malsim.mal_simulator.attacker_state)
 
