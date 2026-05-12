@@ -1,7 +1,7 @@
 Reward functions are important, especially for ML implementations.
 Reward values can be set in a Scenarios agent settings, by giving rewards to the DefenderSettings or AttackerSettings.
 
-### Scenario file example
+### Scenario file rewards example
 
 ```
 agents:
