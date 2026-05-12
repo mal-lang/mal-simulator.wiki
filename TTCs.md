@@ -1,9 +1,9 @@
 TTC (Time to compromise) can be enabled with the `sim_settings` ttc_mode option.
-TTCs can be defined in the MAL language for attack steps as probability distributions.
+TTCs can be defined in the MAL language for attack steps as probability distributions ([supported distributions](https://github.com/mal-lang/mal-specification/wiki/MAL-Syntax#probability-distributions)).
 - TTCs for attack steps tells the difficulty to compromise a step in the mal-simulator.
 
-Defense steps can also have TTCs, but they are interpreted differently.
-- TTCs for defense steps tells the probability that the defense is enabled at the start of a simulation.
+Defense steps can also take probability distributions.
+- Probability distributions for defense steps tells the probability that the defense is enabled at the start of a simulation.
 - Always Bernoullis. (Enabled = Bernoulli(1), Disabled=Bernoulli(0))
 
 [Read more about TTCs](https://github.com/mal-lang/malcompiler/wiki/Supported-distribution-functions)
