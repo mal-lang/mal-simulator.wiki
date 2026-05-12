@@ -52,7 +52,7 @@ Tells the simulator that the agent is terminated once it has compromised the nod
 
 ### Policy
 
-Tells the `run_simulation` function which policy (see [Agents Policies](https://github.com/mal-lang/mal-simulator/wiki/Agents/_edit#agent-policies)) should be used for the attacking agent (optional) when running the simulation loop. If no policy is given and you try to run simulations with `run_simulation`, the agent will not do anything. [Supported policies](https://github.com/mal-lang/mal-specification/wiki/MAL-Syntax#probability-distributions).
+Tells the `run_simulation` function which policy (see [Agents Policies](https://github.com/mal-lang/mal-simulator/wiki/Agents/_edit#agent-policies)) will be used for the attacking agent (optional) when running the simulation loop. If no policy is given and you try to run simulations with `run_simulation`, the agent will not do anything. [Supported policies](https://github.com/mal-lang/mal-specification/wiki/MAL-Syntax#probability-distributions).
 
 
 
