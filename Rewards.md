@@ -3,6 +3,14 @@ Reward values can be set either in a scenario or by giving `rewards` to the MalS
 
 RewardMode can be either CUMULATIVE or ONE_OFF, this is set through the MalSimulatorSettings given to MalSimulator (`sim_settings`). Default is CUMULATIVE.
 
+## CUMULATIVE
+
+One off rewards means that the reward and agent receives for a specific step is calculated only based on all nodes performed so far in the simulation.
+
+## ONE_OFF
+
+One off rewards means that the reward and agent receives for a specific step is calculated only based on the nodes performed that step.
+
 By default:
 
 - Attacker is rewarded for compromised nodes
