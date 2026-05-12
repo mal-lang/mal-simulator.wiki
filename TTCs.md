@@ -10,9 +10,11 @@ Defense steps can also take probability distributions.
 
 In the MalSimulator, TTCs can be used in different ways (set through malsim settings)
 
+## Simulation modus (TTC Interpretation)
+
 1. EFFORT_BASED_PER_STEP_SAMPLE
-  - Run a random trial and compare with the success probability of an attack step after n attempts.
-  - Let the agent compromise if the trial succeeds
+  - Run a random trial and compare with the success probability of the step after n attempts.
+  - Let the agent compromise if the trial succeeds.
 
 2. PER_STEP_SAMPLE
   - Sample the distribution for an attack step each time an agent tries to compromise a step
@@ -23,7 +25,7 @@ In the MalSimulator, TTCs can be used in different ways (set through malsim sett
   - Let agent compromise a node if the ttc value is < 1
 
 4. EXPECTED VALUE
-  - Set the ttc value of a step to the expected value at the beginning of a simulation and decrement it every step an agent tries to compromise it
+  - Set the ttc value of a step to the expected value of its probability distribution at the beginning of a simulation and decrement it every step an agent tries to compromise it
   - Let agent compromise a node if the ttc value is < 1
 
 5. DISABLED (default)
