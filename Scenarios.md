@@ -179,5 +179,5 @@ sim = MalSimulator.from_scenario(
     sim_settings=MalSimulatorSettings(seed=10),
 )
 
-paths = run_simulation(sim, scenario.agent_settings)
+paths = run_simulation(sim)
 ```
