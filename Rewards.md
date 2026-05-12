@@ -1,21 +1,21 @@
 Reward functions are important, especially for ML implementations.
-Reward values can be set either in a scenario or by giving `rewards` to the MalSimulator.
+Reward values can be set in a Scenarios agent settings, by giving rewards to the DefenderSettings or AttackerSettings.
 
 RewardMode can be either CUMULATIVE or ONE_OFF, this is set through the MalSimulatorSettings given to MalSimulator (`sim_settings`). Default is CUMULATIVE.
 
-## CUMULATIVE
+### CUMULATIVE reward
 
 One off rewards means that the reward and agent receives for a specific step is calculated only based on all nodes performed so far in the simulation.
 
-## ONE_OFF
+### ONE_OFF reward
 
 One off rewards means that the reward and agent receives for a specific step is calculated only based on the nodes performed that step.
 
-By default:
-
+### Default behavior
 - Attacker is rewarded for compromised nodes
 - Defender is penalized for compromised nodes and enabled defenses
 
+### Custom behavior
 If a user wants to implement their own custom reward function, the current recommendation is to:
 
 - Create a class that inherits MalSimulator
