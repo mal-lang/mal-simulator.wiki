@@ -36,7 +36,7 @@ These are the steps the attacker actually chooses during the tests.
 ---
 
 ### Effect
-An **effect** is a step that is **automatically triggered** when its parent step is successfully compromised.
+An **effect** is a step that is **automatically triggered** when its parent step is successfully performed.
 
 In MAL syntax:
 
@@ -113,7 +113,7 @@ Yes.
 
 When `compromise_entrypoints_at_start = True`, the simulator:
 
-1. Marks all entry point nodes as **compromised**
+1. Marks all entry point nodes as **performed**
 2. Immediately applies **their effects recursively**
 
 Code path:
