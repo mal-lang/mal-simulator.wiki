@@ -9,4 +9,4 @@
 - ## [TTCs](TTCs)
 - ## [Rewards](Rewards)
 - ## [Actions & Effects](Actions-and-Effects)
-- ## [Logging with Detectors (future feature)](Detectors)
+- ## [Logging with Detectors](Detectors)
