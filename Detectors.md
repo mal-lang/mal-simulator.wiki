@@ -13,7 +13,7 @@ The syntax for detectors is to write `! <detector_name>? <detector_context> <det
 - `detector_name` is the name given to the detector and will be part of the generated log message.
 - `detector_context` contains a list of comma separated fieldnames + identifiers which will be part of the generated log message.
 - `detector_type` optional type, e.g. 'log' or 'alert' (up to the user)
-- `detector_tpr_fpr` is an optional true positive and/or false positive rate in format {tpr: float, fpr: float}. tpr and fpr must be between 0.0 and 1.0.
+- `detector_tpr_fpr` is an optional true positive and/or false positive rate in format `{tpr: float, fpr: float}`. tpr and fpr must be between 0.0 and 1.0.
 
 # Detectors parsing
 
