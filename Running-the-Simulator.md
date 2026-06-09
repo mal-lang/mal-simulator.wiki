@@ -191,33 +191,9 @@ Additional wrappers can be used to modify or extend environment behavior, such a
 * Reward shaping.
 * Additional logging or instrumentation.
 
-For details, see the Envs documentation.
 
 ---
 
-## Vectorized Environments
-
-Vectorized environments allow multiple independent simulator instances to run in parallel through a single interface.
-
-The primary goal is to improve throughput when large numbers of simulation episodes must be executed.
-
-Typical use cases include:
-
-* Reinforcement learning training.
-* Hyperparameter optimization.
-* Benchmarking.
-* Large-scale experimentation.
-
-Benefits include:
-
-* Improved CPU utilization.
-* Faster experience collection.
-* Efficient batch execution.
-* Compatibility with RL frameworks that support vectorized environments.
-
-See the Vectorized Environment documentation for implementation details and usage examples.
-
----
 
 ## Visualization
 
