@@ -225,9 +225,9 @@ Simulation runs can be visualized using MALSIM GUI.
 
 The GUI provides:
 
-* Attack graph visualization.
+* Model visualization.
 * Agent action tracking.
 * Simulation playback.
 * Real-time monitoring of simulation progress.
 
-Installation instructions, configuration details, and usage examples are available on the GUI documentation page.
+![MAL GUI](https://github.com/mal-lang/mal-simulator/blob/main/docs/malgui.png) It is possible to view simulation runs graphically with the tool **MALSIM GUI**. The recommended way to run it is through docker: docker run -p 8888:8888 mrkickling/malsim-gui:0.0.0 When you run simulations in the simulator, set send_to_api=True in the Malsimulator init or use the -g flag when running the simulator from command line. This will show the model and the performed actions in the web GUI at http://localhost:8888. You might find step-by-step instructions about how to run the MALSIM GUI tool in this [Tutorial](https://github.com/mal-lang/mal-tutorials/blob/main/tutorials/tutorial4/malsim-gui-tutorial.md). In addition, you will find more detailed and technical information about the tool in the [MALSIM GUI repository](https://github.com/mal-lang/malsim-gui)
