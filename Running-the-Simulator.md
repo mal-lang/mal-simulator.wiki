@@ -174,23 +174,7 @@ This approach is commonly used for experimentation, research, and reinforcement 
 ## Environments and Reinforcement Learning
 
 The simulator provides environment abstractions ("envs") designed for reinforcement learning and interactive simulation.
-
-An environment exposes the simulator through a standardized interface where an external agent repeatedly:
-
-1. Observes the current state.
-2. Selects an action.
-3. Receives a reward.
-4. Advances the simulation.
-
-This pattern is widely used by reinforcement learning libraries and training frameworks.
-
-Additional wrappers can be used to modify or extend environment behavior, such as:
-
-* Observation transformations.
-* Action-space adaptations.
-* Reward shaping.
-* Additional logging or instrumentation.
-
+Read more on page about [envs](https://github.com/mal-lang/mal-simulator/wiki/Envs).
 
 ---
 
