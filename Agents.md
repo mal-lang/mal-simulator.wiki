@@ -142,47 +142,6 @@ Always set to AgentType.DEFENDER.
 
 AgentStates (MalSimAttackerState / MalSimDefenderState) are used to store agents current state in the simulator and will be returned every step by the MalSimulator.
 
-### MalSimAttackerState (malsim.mal_simulator.attacker_state)
-
-```python
-class MalSimAttackerState(MalSimAgentState):
-    """Stores the state of an attacker in the simulator"""
-
-    entry_points: frozenset[AttackGraphNode]
-    num_attempts: MappingProxyType[AttackGraphNode, int]
-    step_attempted_nodes: frozenset[AttackGraphNode]
-    goals: frozenset[AttackGraphNode] = field(default_factory=frozenset)
-    ttc_overrides: MappingProxyType[AttackGraphNode, TTCDist] = field(
-        default_factory=lambda: MappingProxyType({})
-    )
-    ttc_value_overrides: MappingProxyType[AttackGraphNode, float] = field(
-        default_factory=lambda: MappingProxyType({})
-    )
-    impossible_step_overrides: frozenset[AttackGraphNode] = field(
-        default_factory=frozenset
-    )
-    reward_rule: Optional[NodePropertyRule] = None
-    actionability_rule: Optional[NodePropertyRule] = None
-```
-
-### MalSimDefenderState  (malsim.mal_simulator.defender_state)
-
-```python
-class MalSimDefenderState(MalSimAgentState):
-    """Stores the state of a defender in the simulator"""
-
-    compromised_nodes: frozenset[AttackGraphNode]
-    step_compromised_nodes: frozenset[AttackGraphNode]
-    observed_nodes: frozenset[AttackGraphNode]
-    step_observed_nodes: frozenset[AttackGraphNode]
-    logs: tuple[LogEntry, ...] = field(default_factory=tuple)
-    reward_rule: Optional[NodePropertyRule] = None
-    actionability_rule: Optional[NodePropertyRule] = None
-    false_positive_rates_rule: Optional[NodePropertyRule] = None
-    false_negative_rates_rule: Optional[NodePropertyRule] = None
-    observability_rule: Optional[NodePropertyRule] = None
-```
-
 The latest agent states are returned from `MalSimulator.step(...)` and stored in MalSimulator.agent_states for later access. 
 
 ## Agent Policies
