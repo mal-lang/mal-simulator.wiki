@@ -34,9 +34,10 @@ settings = MalSimulatorSettings(
     uncompromise_untraversable_steps: bool = False
     ttc_mode: TTCMode = TTCMode.DISABLED
     seed: Optional[int] = None
-    attack_surface_skip_compromised: bool = True
-    attack_surface_skip_unviable: bool = True
-    attack_surface_skip_unnecessary: bool = True
+    attack_surface = AttackSurfaceSettings(
+        skip_compromised: bool = True
+        skip_unnecessary: bool = False
+    )
     run_defense_step_bernoullis: bool = True
     attacker_reward_mode: RewardMode = RewardMode.CUMULATIVE
     defender_reward_mode: RewardMode = RewardMode.CUMULATIVE
